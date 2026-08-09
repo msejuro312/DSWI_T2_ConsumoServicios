@@ -39,7 +39,8 @@ namespace DSW1_T2_SejuroAlfaro_ConsumoServicios.Controllers
             var body = new StringContent(json, Encoding.UTF8, "application/json");
             var request = await _httpClient.PutAsync("api/Empleado/ActualizarEmpleado", body);
             var response = await request.Content.ReadAsStringAsync();
-            var mensaje = JsonConvert.DeserializeObject<string>(response) ?? string.Empty;
+            var apiResponse = JsonConvert.DeserializeObject<ApiResponse<object>>(response) ?? new ApiResponse<object>();
+            var mensaje = apiResponse.message;
             return await Task.Run(() => mensaje);
         }
 
