@@ -1,0 +1,97 @@
+@model IEnumerable<DSW1_T2_SejuroAlfaro_ConsumoServicios.Models.Empleado>
+
+@{
+    ViewData["Title"] = "ListadoEmpleados";
+    int paginaActual = Convert.ToInt32(ViewData["paginaActual"]);
+    int totalPaginas = Convert.ToInt32(ViewData["totalPaginas"]);
+}
+
+<h1>Listado de Empleados</h1>
+<p>
+    @TempData["message"]
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoEmpleado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombresEmpleado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoDepartamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreDepartamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cargo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoEmpleado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombresEmpleado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoDepartamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreDepartamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cargo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Salario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaIngreso)
+            </td>
+            <td>
+                @Html.ActionLink("Actualizar", "ActualizarEmpleado", new { cod_empleado = item.CodigoEmpleado })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@if (totalPaginas > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(paginaActual <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="ListadoEmpleados" asp-route-pagina="@(paginaActual - 1)">Anterior</a>
+            </li>
+
+            @for (int i = 1; i <= totalPaginas; i++)
+            {
+                <li class="page-item @(i == paginaActual ? "active" : "")">
+                    <a class="page-link" asp-action="ListadoEmpleados" asp-route-pagina="@i">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(paginaActual >= totalPaginas ? "disabled" : "")">
+                <a class="page-link" asp-action="ListadoEmpleados" asp-route-pagina="@(paginaActual + 1)">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+}
+
+<div>
+    <p>Página @paginaActual de @totalPaginas</p>
+</div>
